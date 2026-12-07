@@ -7,9 +7,9 @@
 //
 // Cambios personales (macOS):
 //   - Home row mods "timeless" (estilo urob): A S D = Ctrl Opt Cmd, K L Ñ = Cmd Opt Ctrl
-//   - Shift pegajoso en el pulgar izquierdo (2ª tecla desde fuera)
+//   - Shift pegajoso en la tecla interior izquierda (debajo de la pantalla)
+//   - Pulgar izquierdo, 2ª tecla desde fuera: vacía (por decidir)
 //   - Pulgares derechos: Bksp y Enter intercambiados
-//   - Tecla interior izquierda: Bloq Mayús (provisional)
 //   - Raise: flechas en H J K L (estilo Vim)
 /*
  * Copyright (c) 2020 The ZMK Contributors
@@ -68,6 +68,12 @@
 #define HRM_QUICK_TAP    175
 #define HRM_PRIOR_IDLE   150
 
+// Shift pegajoso: se suelta en cuanto pulsas la siguiente tecla, en vez de
+// esperar a que la sueltes. Evita las dos mayúsculas al escribir rápido ("HOla").
+&sk {
+    quick-release;
+};
+
 / {
     behaviors {
         // Mano izquierda: solo se activa como modificador con teclas de la mano
@@ -107,8 +113,8 @@
 &kp ESC   &kp N1          &kp N2         &kp N3         &kp N4   &kp N5                        &kp N6 &kp N7         &kp N8         &kp N9          &kp N0   &kp GRAVE
 &kp TAB   &kp Q           &kp W          &kp E          &kp R    &kp T                         &kp Y  &kp U          &kp I          &kp O           &kp P    &kp MINUS
 &kp LCTRL &hml LCTRL A    &hml LALT S    &hml LGUI D    &kp F    &kp G                         &kp H  &kp J          &hmr RGUI K    &hmr RALT L     &hmr RCTRL SEMI &kp SQT
-&kp LSHFT &kp Z           &kp X          &kp C          &kp V    &kp B    &kp CAPS   &kp RBKT  &kp N  &kp M          &kp COMMA      &kp DOT         &kp FSLH &kp RSHFT
-                                         &kp LALT       &sk LSHFT &mo 1   &kp SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
+&kp LSHFT &kp Z           &kp X          &kp C          &kp V    &kp B    &sk LSHFT  &kp RBKT  &kp N  &kp M          &kp COMMA      &kp DOT         &kp FSLH &kp RSHFT
+                                         &kp LALT       &none     &mo 1   &kp SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
             >;
         };
 
