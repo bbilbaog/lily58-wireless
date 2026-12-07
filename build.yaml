@@ -1,51 +1,31 @@
 ---
-# What .github/workflows/build.yml builds: both halves of every layout, then the
-# settings reset. Remove the entries you don't need to build faster.
+# Solo la distribución española, para que compile más rápido.
+# Dos versiones de pantalla:
+#   - "nice-oled": pantalla de nice_oled (capa, modificadores, conexión...)
+#   - "stock":     pantalla estándar de ZMK (por si nice_oled no funciona)
+# Flashea las dos mitades con la MISMA versión.
 include:
+  # --- nice_oled ---
   - board: nice_nano_v2
-    shield: lily58_left
+    shield: lily58_left nice_oled
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
-    artifact-name: lily58-wireless-qwerty-us-left
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwerty-es.keymap
+    artifact-name: lily58-es-nice-oled-left
   - board: nice_nano_v2
-    shield: lily58_right
-    artifact-name: lily58-wireless-qwerty-us-right
-  - board: nice_nano_v2
-    shield: lily58_left
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-azerty-fr.keymap
-    artifact-name: lily58-wireless-azerty-fr-left
-  - board: nice_nano_v2
-    shield: lily58_right
-    cmake-args: -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-azerty-fr.keymap
-    artifact-name: lily58-wireless-azerty-fr-right
-  - board: nice_nano_v2
-    shield: lily58_left
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwertz-de.keymap
-    artifact-name: lily58-wireless-qwertz-de-left
-  - board: nice_nano_v2
-    shield: lily58_right
-    cmake-args: -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwertz-de.keymap
-    artifact-name: lily58-wireless-qwertz-de-right
-  - board: nice_nano_v2
-    shield: lily58_left
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwerty-it.keymap
-    artifact-name: lily58-wireless-qwerty-it-left
-  - board: nice_nano_v2
-    shield: lily58_right
-    cmake-args: -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwerty-it.keymap
-    artifact-name: lily58-wireless-qwerty-it-right
+    shield: lily58_right nice_oled
+    cmake-args: -DCONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwerty-es.keymap
+    artifact-name: lily58-es-nice-oled-right
+  # --- pantalla estándar ---
   - board: nice_nano_v2
     shield: lily58_left
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwerty-es.keymap
-    artifact-name: lily58-wireless-qwerty-es-left
+    artifact-name: lily58-es-stock-left
   - board: nice_nano_v2
     shield: lily58_right
     cmake-args: -DKEYMAP_FILE=@ZMK_CONFIG@/lily58-qwerty-es.keymap
-    artifact-name: lily58-wireless-qwerty-es-right
+    artifact-name: lily58-es-stock-right
+  # --- reseteo de ajustes (solo si las mitades dejan de conectarse) ---
   - board: nice_nano_v2
     shield: settings_reset
     artifact-name: lily58-wireless-settings-reset
