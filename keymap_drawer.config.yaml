@@ -11,17 +11,23 @@ draw_config:
   dark_mode: false
   # Colores de las teclas de Yuzu: granate (letras), gris malva (función),
   # crema (leyenda principal) y azulado (Shift, flechas, modificadores).
+  # El color va por POSICIÓN, igual que las teclas físicas: las posiciones de
+  # función (bordes, teclas interiores y pulgares) son grises en todas las capas.
+  # Las teclas transparentes (▽) salen del mismo color, pero más oscuro.
+  # Posiciones de función: 0 12 24 36 42 43 49 50 51 52 53 54 55 56 57
   svg_extra_style: |
     svg.keymap { background-color: #1E1E22; }
     rect.key { fill: #6D3746; stroke: #2A1418; }
-    rect.key.func { fill: #67626C; stroke: #34303A; }
-    rect.key.trans { fill: #3A2A30; stroke: #2A1418; }
+    rect.key.trans { fill: #3A2228; stroke: #2A1418; }
     rect.key.held { fill: #A65A6E; stroke: #2A1418; }
+    rect.key.func, .keypos-0 rect.key, .keypos-12 rect.key, .keypos-24 rect.key, .keypos-36 rect.key, .keypos-42 rect.key, .keypos-43 rect.key, .keypos-49 rect.key, .keypos-50 rect.key, .keypos-51 rect.key, .keypos-52 rect.key, .keypos-53 rect.key, .keypos-54 rect.key, .keypos-55 rect.key, .keypos-56 rect.key, .keypos-57 rect.key { fill: #67626C; stroke: #34303A; }
+    .keypos-0 rect.key.trans, .keypos-12 rect.key.trans, .keypos-24 rect.key.trans, .keypos-36 rect.key.trans, .keypos-42 rect.key.trans, .keypos-43 rect.key.trans, .keypos-49 rect.key.trans, .keypos-50 rect.key.trans, .keypos-51 rect.key.trans, .keypos-52 rect.key.trans, .keypos-53 rect.key.trans, .keypos-54 rect.key.trans, .keypos-55 rect.key.trans, .keypos-56 rect.key.trans, .keypos-57 rect.key.trans { fill: #38353C; stroke: #26232A; }
+    .keypos-0 rect.key.held, .keypos-12 rect.key.held, .keypos-24 rect.key.held, .keypos-36 rect.key.held, .keypos-42 rect.key.held, .keypos-43 rect.key.held, .keypos-49 rect.key.held, .keypos-50 rect.key.held, .keypos-51 rect.key.held, .keypos-52 rect.key.held, .keypos-53 rect.key.held, .keypos-54 rect.key.held, .keypos-55 rect.key.held, .keypos-56 rect.key.held, .keypos-57 rect.key.held { fill: #9A949F; stroke: #34303A; }
     rect.combo { fill: #67626C; stroke: #34303A; }
     text { fill: #EDE3CC; }
     text.shifted, text.hold, text.left, text.right { fill: #CED3E0; }
     text.trans { fill: #7A6A70; }
-    text.label { fill: #EDE3CC; }
+    text.label { fill: #EDE3CC; stroke: none; }
     text.footer { fill: #7A6A70; }
 
 parse_config:
@@ -100,11 +106,17 @@ parse_config:
     '&kp SPACE': {t: '␣', type: func}
     '&kp BSPC': {t: '⌫', type: func}
     '&kp RET': {t: '⏎', type: func}
-    '&kp F13': {t: 'Chuleta', type: func}
+    '&kp F13': {t: 'Mapa', type: func}
     '&sk LSHFT': {t: '⇧', s: 'sticky', type: func}
     '&mo 1': {t: 'Lower', type: func}
     '&mo 2': {t: 'Raise', type: func}
-    '&kp RBKT': {t: '+', s: '*'}
+    # Bluetooth: perfiles numerados del 1 al 5 (como en la pantalla)
+    '&bt BT_CLR': 'BT clr'
+    '&bt BT_SEL 0': 'BT 1'
+    '&bt BT_SEL 1': 'BT 2'
+    '&bt BT_SEL 2': 'BT 3'
+    '&bt BT_SEL 3': 'BT 4'
+    '&bt BT_SEL 4': 'BT 5'
     # Teclas propias de TheKeebLab y otras
     '&scr_bri': '☀ OLED'
     '&ext_power EP_ON': 'EP on'
