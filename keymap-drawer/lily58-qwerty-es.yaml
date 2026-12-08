@@ -1,7 +1,7 @@
 layout: {zmk_keyboard: lily58-qwerty-es}
 layers:
   Base:
-  - Esc
+  - {t: Esc, type: func}
   - {t: '1', s: '!'}
   - {t: '2', s: '"'}
   - {t: '3', s: ·}
@@ -13,7 +13,7 @@ layers:
   - {t: '9', s: )}
   - {t: '0', s: '='}
   - {t: <, s: '>'}
-  - ⇥
+  - {t: ⇥, type: func}
   - Q
   - W
   - E
@@ -25,7 +25,7 @@ layers:
   - O
   - P
   - {t: '''', s: '?'}
-  - ⌃
+  - {t: ⌃, type: func}
   - {t: A, h: ⌃}
   - {t: S, h: ⌥}
   - {t: D, h: ⌘}
@@ -37,28 +37,28 @@ layers:
   - {t: L, h: ⌥}
   - {t: Ñ, h: ⌃}
   - {t: ´, s: ¨}
-  - ⇧
+  - {t: ⇧, type: func}
   - Z
   - X
   - C
   - V
   - B
-  - {t: ⇧, h: sticky}
+  - {t: ⇧, s: sticky, type: func}
   - {t: +, s: '*'}
   - N
   - M
   - {t: ',', s: ;}
   - {t: ., s: ':'}
   - {t: '-', s: _}
-  - ⇧
-  - F13
-  - ''
-  - Lower
-  - ␣
-  - ⌫
-  - Raise
-  - ⏎
-  - ⌘
+  - {t: ⇧, type: func}
+  - {t: Chuleta, type: func}
+  - {type: func}
+  - {t: Lower, type: func}
+  - {t: ␣, type: func}
+  - {t: ⌫, type: func}
+  - {t: Raise, type: func}
+  - {t: ⏎, type: func}
+  - {t: ⌘, type: func}
   Lower:
   - BT CLR
   - {t: BT, h: '0'}
@@ -112,7 +112,7 @@ layers:
   - '|'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -174,7 +174,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
 combos:
