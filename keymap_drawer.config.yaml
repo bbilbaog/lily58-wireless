@@ -96,20 +96,36 @@ parse_config:
     '&kp RA(LBKT)': '['
     '&kp RA(RBKT)': ']'
     '&kp RA(GRAVE)': '≤'
-    # Teclas de función (se pintan en gris)
-    '&kp ESC': {t: 'Esc', type: func}
-    '&kp TAB': {t: '⇥', type: func}
-    '&kp LCTRL': {t: '⌃', type: func}
-    '&kp LSHFT': {t: '⇧', type: func}
-    '&kp RSHFT': {t: '⇧', type: func}
-    '&kp RGUI': {t: '⌘', type: func}
-    '&kp SPACE': {t: '␣', type: func}
-    '&kp BSPC': {t: '⌫', type: func}
-    '&kp RET': {t: '⏎', type: func}
-    '&kp F13': {t: 'Mapa', type: func}
-    '&sk LSHFT': {t: '⇧', s: 'sticky', type: func}
-    '&mo 1': {t: 'Lower', type: func}
-    '&mo 2': {t: 'Raise', type: func}
+    # Teclas de función (el color gris va por posición, en svg_extra_style)
+    '&kp ESC': {t: 'Esc'}
+    '&kp TAB': {t: '⇥'}
+    '&kp LCTRL': {t: '⌃'}
+    '&kp LSHFT': {t: '⇧'}
+    '&kp RSHFT': {t: '⇧'}
+    '&kp RGUI': {t: '⌘'}
+    '&kp SPACE': {t: '␣'}
+    '&kp BSPC': {t: '⌫'}
+    '&kp RET': {t: '⏎'}
+    '&kp LC(LA(LG(M)))': {t: 'Mapa'}
+    '&sk LSHFT': {t: '⇧', s: 'sticky'}
+    '&mo 1': {t: 'Lower'}
+    '&mo 2': {t: 'Raise'}
+    # Bloque de texto (Lower): símbolo arriba, qué hace abajo en pequeño
+    '&kp LA(LEFT)': {t: '⌥←', h: 'palabra'}
+    '&kp LA(RIGHT)': {t: '⌥→', h: 'palabra'}
+    '&kp LA(UP)': {t: '⌥↑', h: 'párrafo'}
+    '&kp LA(DOWN)': {t: '⌥↓', h: 'párrafo'}
+    '&kp LA(BSPC)': {t: '⌥⌫', h: 'borra pal.'}
+    '&kp LA(DEL)': {t: '⌥⌦', h: 'borra pal.'}
+    '&kp LG(LEFT)': {t: '⌘←', h: 'ini. línea'}
+    '&kp LG(RIGHT)': {t: '⌘→', h: 'fin línea'}
+    '&kp LG(UP)': {t: '⌘↑', h: 'ini. doc'}
+    '&kp LG(DOWN)': {t: '⌘↓', h: 'fin doc'}
+    '&kp LG(BSPC)': {t: '⌘⌫', h: 'borra a ini.'}
+    '&kp LC(K)': {t: '⌃K', h: 'borra a fin'}
+    '&kp DEL': {t: '⌦', h: 'suprimir'}
+    '&kp CAPS': {t: '⇪', h: 'Hyper'}
+    '&kp NON_US_HASH': {t: 'Ç', h: '⌥ }'}
     # Bluetooth: perfiles numerados del 1 al 5 (como en la pantalla)
     '&bt BT_CLR': 'BT clr'
     '&bt BT_SEL 0': 'BT 1'
@@ -122,5 +138,5 @@ parse_config:
     '&ext_power EP_ON': 'EP on'
     '&ext_power EP_OFF': 'EP off'
     '&ext_power EP_TOG': 'EP ⇄'
-    '&none': {t: '', type: func}
+    '&none': {t: '', type: trans}   # vacía: se pinta oscura, como las transparentes
     '&soft_off': 'Apagar'
