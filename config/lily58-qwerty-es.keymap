@@ -9,9 +9,11 @@
 //   - Home row mods "timeless" (estilo urob): A S D = Ctrl Opt Cmd, K L Ñ = Cmd Opt Ctrl
 //   - Shift pegajoso en la tecla interior izquierda (debajo de la pantalla)
 //   - Pulgar izquierdo, 2ª tecla desde fuera: vacía (por decidir)
-//   - Pulgar izquierdo exterior: F13 (abre la chuleta en el Mac con Hammerspoon)
+//   - Pulgar izquierdo exterior: Ctrl+Opt+Cmd+M = abre la chuleta (atajo de macOS "Chuleta Lily58")
 //   - Pulgares derechos: Bksp y Enter intercambiados
-//   - Raise: flechas en H J K L (estilo Vim)
+//   - Tecla interior derecha: Bloq Mayús (Hyper key de Raycast)
+//   - Lower: bloque de texto (moverse, seleccionar, borrar) + Bluetooth y brillo
+//   - Raise: flechas en H J K L (estilo Vim) y solo símbolos que no están en la base
 /*
  * Copyright (c) 2020 The ZMK Contributors
  *
@@ -114,30 +116,34 @@
 &kp ESC   &kp N1          &kp N2         &kp N3         &kp N4   &kp N5                        &kp N6 &kp N7         &kp N8         &kp N9          &kp N0   &kp GRAVE
 &kp TAB   &kp Q           &kp W          &kp E          &kp R    &kp T                         &kp Y  &kp U          &kp I          &kp O           &kp P    &kp MINUS
 &kp LCTRL &hml LCTRL A    &hml LALT S    &hml LGUI D    &kp F    &kp G                         &kp H  &kp J          &hmr RGUI K    &hmr RALT L     &hmr RCTRL SEMI &kp SQT
-&kp LSHFT &kp Z           &kp X          &kp C          &kp V    &kp B    &sk LSHFT  &kp RBKT  &kp N  &kp M          &kp COMMA      &kp DOT         &kp FSLH &kp RSHFT
-                                         &kp F13        &none     &mo 1   &kp SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
+&kp LSHFT &kp Z           &kp X          &kp C          &kp V    &kp B    &sk LSHFT  &kp CAPS  &kp N  &kp M          &kp COMMA      &kp DOT         &kp FSLH &kp RSHFT
+                                         &kp LC(LA(LG(M))) &none  &mo 1   &kp SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
             >;
         };
 
         lower_layer {
             display-name = "Lower";
+            // Bloque de texto (macOS). Derecha: arriba = por palabras (Opt),
+            // medio = por letras, abajo = por líneas/documento (Cmd); las dos
+            // columnas de la derecha borran. Izquierda: Ctrl Opt Cmd Shift para seleccionar.
             bindings = <
-&bt BT_CLR &bt BT_SEL 0     &bt BT_SEL 1      &bt BT_SEL 2      &bt BT_SEL 3 &bt BT_SEL 4                 &out OUT_USB &out OUT_BLE &scr_bri &trans  &trans    &trans
-&kp F1     &kp F2           &kp F3            &kp F4            &kp F5       &kp F6                       &kp F7    &kp F8    &kp F9    &kp F10   &kp F11   &kp F12
-&kp LBKT   &kp EXCL         &kp RA(N2)            &kp RA(N3)          &kp DOLLAR   &kp PRCNT                    &kp LS(LBKT) &kp LS(N6)  &kp LS(RBKT) &kp LS(N8)  &kp LS(N9)  &kp RA(N4)
-&trans     &ext_power EP_ON &ext_power EP_OFF &ext_power EP_TOG &trans       &trans    &trans   &trans    &trans    &kp FSLH  &kp RBKT  &kp RA(SQT)  &kp RA(NON_US_HASH)  &kp RA(N1)
-                                              &trans            &trans       &trans    &trans   &trans    &trans    &trans    &trans
+&bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                     &out OUT_USB  &out OUT_BLE  &scr_bri      &none          &none          &none
+&none      &none        &none        &none        &none        &none                            &kp LA(LEFT)  &kp LA(DOWN)  &kp LA(UP)    &kp LA(RIGHT)  &kp LA(BSPC)   &kp LA(DEL)
+&none      &kp LCTRL    &kp LALT     &kp LGUI     &kp LSHFT    &none                            &kp LEFT      &kp DOWN      &kp UP        &kp RIGHT      &kp BSPC       &kp DEL
+&none      &none        &none        &none        &none        &none        &none     &none     &kp LG(LEFT)  &kp LG(DOWN)  &kp LG(UP)    &kp LG(RIGHT)  &kp LG(BSPC)   &kp LC(K)
+                                     &trans       &trans       &trans       &trans    &trans    &trans        &trans        &trans
             >;
         };
 
         raise_layer {
             display-name = "Raise";
+            // Solo lo que no está en la base: ¡ (¿), ` (^ [), + (* ]), Ç (}). Flechas en H J K L.
             bindings = <
-&trans    &kp LS(EQUAL) &kp EQUAL &kp RA(N5)  &trans  &trans                       &trans      &trans    &trans    &trans   &trans    &trans
-&kp LBKT  &kp N1 &kp N2 &kp N3  &kp N4  &kp N5                       &kp N6      &kp N7    &kp N8    &kp N9   &kp N0    &trans
-&kp F1    &kp F2 &kp F3 &kp F4  &kp F5  &kp F6                       &kp LEFT    &kp DOWN  &kp UP    &kp RIGHT &trans   &trans
-&kp F7    &kp F8 &kp F9 &kp F10 &kp F11 &kp F12   &trans   &trans    &kp KP_PLUS &kp FSLH  &kp LS(N0) &kp RA(LBKT) &kp RA(RBKT)  &kp RA(GRAVE)
-                        &trans  &trans  &trans    &trans   &trans    &trans      &trans    &trans
+&none     &none  &kp EQUAL &none  &none  &none                         &none        &none           &none   &none     &none  &none
+&kp LBKT  &none  &none     &none  &none  &none                         &none        &none           &none   &none     &none  &none
+&none     &none  &none     &none  &none  &none                         &kp LEFT     &kp DOWN        &kp UP  &kp RIGHT &none  &none
+&none     &none  &none     &none  &none  &none     &none     &none     &kp RBKT     &kp NON_US_HASH &none   &none     &none  &none
+                           &trans &trans &trans    &trans    &trans    &trans       &trans          &trans
             >;
         };
 
