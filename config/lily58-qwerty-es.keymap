@@ -9,6 +9,7 @@
 //   - Home row mods "timeless" (estilo urob): A S D = Ctrl Opt Cmd, K L Ñ = Cmd Opt Ctrl
 //   - Shift pegajoso en la tecla interior izquierda (debajo de la pantalla)
 //   - Pulgar izquierdo, 2ª tecla desde fuera: vacía (por decidir)
+//   - Pulgar izquierdo exterior: F13 (abre la chuleta en el Mac con Hammerspoon)
 //   - Pulgares derechos: Bksp y Enter intercambiados
 //   - Raise: flechas en H J K L (estilo Vim)
 /*
@@ -114,7 +115,7 @@
 &kp TAB   &kp Q           &kp W          &kp E          &kp R    &kp T                         &kp Y  &kp U          &kp I          &kp O           &kp P    &kp MINUS
 &kp LCTRL &hml LCTRL A    &hml LALT S    &hml LGUI D    &kp F    &kp G                         &kp H  &kp J          &hmr RGUI K    &hmr RALT L     &hmr RCTRL SEMI &kp SQT
 &kp LSHFT &kp Z           &kp X          &kp C          &kp V    &kp B    &sk LSHFT  &kp RBKT  &kp N  &kp M          &kp COMMA      &kp DOT         &kp FSLH &kp RSHFT
-                                         &kp LALT       &none     &mo 1   &kp SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
+                                         &kp F13        &none     &mo 1   &kp SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
             >;
         };
 
