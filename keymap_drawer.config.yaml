@@ -1,0 +1,87 @@
+# Configuración de keymap-drawer para dibujar las capas del Lily58
+# con la distribución Español (España) ISO de macOS.
+#
+# zmk_keycode_map: qué dibujar para cada tecla.
+#   - Un texto: lo que sale al pulsarla.
+#   - {t: ..., s: ...}: t = lo que sale al pulsarla, s = lo que sale con Shift.
+# raw_binding_map: qué dibujar para una tecla completa del keymap
+#   (combinaciones con Shift/Option o comportamientos propios de TheKeebLab).
+
+parse_config:
+  zmk_keycode_map:
+    # Fila de números (con lo que sale con Shift)
+    N1: {t: '1', s: '!'}
+    N2: {t: '2', s: '"'}
+    N3: {t: '3', s: '·'}
+    N4: {t: '4', s: '$'}
+    N5: {t: '5', s: '%'}
+    N6: {t: '6', s: '&'}
+    N7: {t: '7', s: '/'}
+    N8: {t: '8', s: '('}
+    N9: {t: '9', s: ')'}
+    N0: {t: '0', s: '='}
+    # Teclas que cambian en la distribución española de Mac
+    GRAVE: {t: '<', s: '>'}
+    MINUS: {t: "'", s: '?'}
+    EQUAL: {t: '¡', s: '¿'}
+    LBKT: {t: '`', s: '^'}
+    RBKT: {t: '+', s: '*'}
+    SEMI: 'Ñ'
+    SQT: {t: '´', s: '¨'}
+    NON_US_HASH: 'Ç'
+    NON_US_BACKSLASH: {t: 'º', s: 'ª'}
+    COMMA: {t: ',', s: ';'}
+    DOT: {t: '.', s: ':'}
+    FSLH: {t: '-', s: '_'}
+    KP_PLUS: '+'
+    # Modificadores con los símbolos de Mac
+    LCTRL: '⌃'
+    RCTRL: '⌃'
+    LALT: '⌥'
+    RALT: '⌥'
+    LGUI: '⌘'
+    RGUI: '⌘'
+    LSHFT: '⇧'
+    RSHFT: '⇧'
+    # Otras teclas
+    ESC: 'Esc'
+    TAB: '⇥'
+    SPACE: '␣'
+    BSPC: '⌫'
+    RET: '⏎'
+    CAPS: '⇪'
+    LEFT: '←'
+    DOWN: '↓'
+    UP: '↑'
+    RIGHT: '→'
+
+  raw_binding_map:
+    # Lower (símbolos con Shift y Option en Mac)
+    '&kp EXCL': '!'
+    '&kp DOLLAR': '$'
+    '&kp PRCNT': '%'
+    '&kp RA(N1)': '|'
+    '&kp RA(N2)': '@'
+    '&kp RA(N3)': '#'
+    '&kp RA(N4)': '¢'
+    '&kp LS(LBKT)': '^'
+    '&kp LS(N6)': '&'
+    '&kp LS(RBKT)': '*'
+    '&kp LS(N8)': '('
+    '&kp LS(N9)': ')'
+    '&kp RA(SQT)': '{'
+    '&kp RA(NON_US_HASH)': '}'
+    # Raise
+    '&kp LS(EQUAL)': '¿'
+    '&kp RA(N5)': '∞'
+    '&kp LS(N0)': '='
+    '&kp RA(LBKT)': '['
+    '&kp RA(RBKT)': ']'
+    '&kp RA(GRAVE)': '≤'
+    # Teclas propias de TheKeebLab y otras
+    '&scr_bri': '☀ OLED'
+    '&ext_power EP_ON': 'EP on'
+    '&ext_power EP_OFF': 'EP off'
+    '&ext_power EP_TOG': 'EP ⇄'
+    '&none': ''
+    '&soft_off': 'Apagar'
