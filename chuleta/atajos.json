@@ -1,0 +1,27 @@
+{
+  "_ayuda": "Paneles de atajos que se dibujan junto a las capas. Añade grupos o filas.",
+  "grupos": [
+    {
+      "titulo": "Teclado",
+      "items": [
+        {
+          "teclas": "⌃⌥⌘M",
+          "texto": "Abrir esta chuleta (tecla Mapa)"
+        },
+        {
+          "teclas": "Esc + ⇧ izq.",
+          "texto": "Apagar el teclado (mantener)"
+        }
+      ]
+    },
+    {
+      "titulo": "Raycast · Hyper (⇪)",
+      "items": [
+        {
+          "teclas": "⇪ + …",
+          "texto": "Pendiente: decidir qué atajos uso"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "_ayuda": "Qué se dibuja en cada tecla. t = principal, s = con Shift (arriba dcha.), d = descripción o lo que hace al mantener (abajo, pequeño).",
+  "keycodes": {
+    "N1": {"t": "1", "s": "!"}, "N2": {"t": "2", "s": "\""}, "N3": {"t": "3", "s": "·"},
+    "N4": {"t": "4", "s": "$"}, "N5": {"t": "5", "s": "%"}, "N6": {"t": "6", "s": "&"},
+    "N7": {"t": "7", "s": "/"}, "N8": {"t": "8", "s": "("}, "N9": {"t": "9", "s": ")"},
+    "N0": {"t": "0", "s": "="},
+    "GRAVE": {"t": "<", "s": ">"}, "MINUS": {"t": "'", "s": "?"}, "EQUAL": {"t": "¡", "s": "¿"},
+    "LBKT": {"t": "`", "s": "^"}, "RBKT": {"t": "+", "s": "*", "d": "⌥ ]"}, "SEMI": {"t": "Ñ"},
+    "SQT": {"t": "´", "s": "¨"}, "NON_US_HASH": {"t": "Ç", "d": "⌥ }"},
+    "NON_US_BACKSLASH": {"t": "º", "s": "ª"}, "COMMA": {"t": ",", "s": ";"},
+    "DOT": {"t": ".", "s": ":"}, "FSLH": {"t": "-", "s": "_"},
+    "LCTRL": {"t": "⌃"}, "RCTRL": {"t": "⌃"}, "LALT": {"t": "⌥"}, "RALT": {"t": "⌥"},
+    "LGUI": {"t": "⌘"}, "RGUI": {"t": "⌘"}, "LSHFT": {"t": "⇧"}, "RSHFT": {"t": "⇧"},
+    "ESC": {"t": "Esc"}, "TAB": {"t": "⇥"}, "SPACE": {"t": "Espacio"}, "BSPC": {"t": "⌫"},
+    "RET": {"t": "⏎"}, "DEL": {"t": "⌦", "d": "suprimir"}, "CAPS": {"t": "⇪", "d": "Hyper"},
+    "LEFT": {"t": "←"}, "DOWN": {"t": "↓"}, "UP": {"t": "↑"}, "RIGHT": {"t": "→"}
+  },
+  "bindings": {
+    "&kp LC(LA(LG(M)))": {"t": "Mapa", "d": "chuleta"},
+    "&kp LA(LEFT)": {"t": "⌥←", "d": "palabra"}, "&kp LA(RIGHT)": {"t": "⌥→", "d": "palabra"},
+    "&kp LA(UP)": {"t": "⌥↑", "d": "párrafo"}, "&kp LA(DOWN)": {"t": "⌥↓", "d": "párrafo"},
+    "&kp LA(BSPC)": {"t": "⌥⌫", "d": "borra palabra"}, "&kp LA(DEL)": {"t": "⌥⌦", "d": "borra palabra"},
+    "&kp LG(LEFT)": {"t": "⌘←", "d": "inicio línea"}, "&kp LG(RIGHT)": {"t": "⌘→", "d": "fin línea"},
+    "&kp LG(UP)": {"t": "⌘↑", "d": "inicio doc"}, "&kp LG(DOWN)": {"t": "⌘↓", "d": "fin doc"},
+    "&kp LG(BSPC)": {"t": "⌘⌫", "d": "borra a inicio"}, "&kp LC(K)": {"t": "⌃K", "d": "borra a fin"},
+    "&mo 1": {"t": "Lower"}, "&mo 2": {"t": "Raise"},
+    "&bt BT_CLR": {"t": "BT", "d": "borrar"},
+    "&bt BT_SEL 0": {"t": "BT 1"}, "&bt BT_SEL 1": {"t": "BT 2"}, "&bt BT_SEL 2": {"t": "BT 3"},
+    "&bt BT_SEL 3": {"t": "BT 4"}, "&bt BT_SEL 4": {"t": "BT 5"},
+    "&out OUT_USB": {"t": "USB"}, "&out OUT_BLE": {"t": "BLE"},
+    "&scr_bri": {"t": "☀", "d": "brillo"}
+  }
+}
