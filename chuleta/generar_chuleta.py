@@ -82,15 +82,41 @@ def leyenda(b, ley):
     return {"t": b.replace("&", "")}
 
 
+ACENTO, GRIS_TXT = SECUNDARIA, "#8E8A93"
+ANCHO, ALTO = 2400, 1500          # 16:10; se exporta al doble (4800 x 3000)
+
+
+def lado(i):
+    if 50 <= i <= 53:
+        return "pulgar izq."
+    if 54 <= i <= 57:
+        return "pulgar dcho."
+    return "izq." if celda(i)[0] < 7 else "dcha."
+
+
+def ayuda_capa(idx, base, ley):
+    if idx == 0:
+        return "Toque = tecla · abajo, en pequeño, lo que hace si la mantienes · ⇪ = Hyper de Raycast (⌃⌥⇧⌘)"
+    pos = [i for i, b in enumerate(base["teclas"]) if b.split()[:2] in (["&mo", str(idx)], ["&lt", str(idx)])]
+    if not pos:
+        return ""
+    nombre = leyenda(base["teclas"][pos[0]], ley).get("t", "")
+    return f"Mantén {nombre} ({lado(pos[0])})"
+
+
 def html_capa(capa, idx, base, ley):
     sostenidas = set()
     if idx > 0:
-        sostenidas = {i for i, b in enumerate(base["teclas"]) if b == f"&mo {idx}"}
+        sostenidas = {i for i, b in enumerate(base["teclas"])
+                      if b.split()[:2] in (["&mo", str(idx)], ["&lt", str(idx)])}
     piezas = []
     for i, b in enumerate(capa["teclas"]):
         if i > 57:
             break
-        L = leyenda(b, ley)
+        if i in sostenidas:
+            L = leyenda(base["teclas"][i], ley)
+        else:
+            L = leyenda(b, ley)
         col, fila = celda(i)
         if fila == 4:   # pulgares: en línea, los dos interiores un poco más bajos
             top = (4.35 + (0.25 if col in (6, 8) else 0)) * 74
@@ -98,73 +124,99 @@ def html_capa(capa, idx, base, ley):
             top = (fila + STAGGER.get(col, 0)) * 74
         left = col * 74
         func = i in FUNC
-        vacia = L.get("tipo") in ("trans", "none")
+        tipo = L.get("tipo")
         if i in sostenidas:
-            bg, cls = "#A39DA8", "key held"
-        elif vacia:
+            bg, cls = (MALVA if func else GRANATE), "key held"
+        elif tipo in ("trans", "none"):
             bg, cls = (MALVA_OSC if func else GRANATE_OSC), "key vacia"
         else:
             bg, cls = (MALVA if func else GRANATE), "key"
-        t = html.escape(L.get("t", ""))
-        largo = " largo" if len(L.get("t", "")) > 3 else ""
+        t = "·" if tipo == "trans" else L.get("t", "")
+        largo = " largo" if len(t) > 3 else ""
         s = f'<span class="s">{html.escape(L["s"])}</span>' if L.get("s") else ""
         d = f'<span class="d">{html.escape(L["d"])}</span>' if L.get("d") else ""
         piezas.append(f'<div class="{cls}" style="left:{left}px;top:{top}px;background:{bg}">'
-                      f'{s}<span class="t{largo}">{t}</span>{d}</div>')
-    return (f'<section class="capa"><h2><span class="n">{idx}</span>{html.escape(capa["nombre"])}</h2>'
+                      f'{s}<span class="t{largo}">{html.escape(t)}</span>{d}</div>')
+    ayuda = ayuda_capa(idx, base, ley)
+    return (f'<section class="capa"><h2>{idx} · {html.escape(capa["nombre"])}</h2>'
+            f'<p class="ayuda">{html.escape(ayuda)}</p>'
             f'<div class="teclado">{"".join(piezas)}</div></section>')
 
 
-def html_atajos(atajos):
+def html_atajos(atajos, columnas):
     out = []
     for g in atajos.get("grupos", []):
         filas = "".join(f'<div class="fila"><span class="kbd">{html.escape(it["teclas"])}</span>'
-                        f'<span>{html.escape(it["texto"])}</span></div>' for it in g["items"])
-        out.append(f'<div class="grupo"><h3>{html.escape(g["titulo"])}</h3>{filas}</div>')
-    return f'<section class="atajos"><h2>Atajos</h2>{"".join(out)}</section>'
+                        f'<span class="txt">{html.escape(it["texto"])}</span></div>' for it in g["items"])
+        sub = f'<p class="ayuda">{html.escape(g["subtitulo"])}</p>' if g.get("subtitulo") else ""
+        out.append(f'<div class="grupo"><h2>{html.escape(g["titulo"])}</h2>{sub}{filas}</div>')
+    return f'<section class="atajos" style="column-count:{columnas}">{"".join(out)}</section>'
 
 
 CSS = f"""
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:{FONDO};color:{CREMA};font-family:-apple-system,"SF Pro Text","Helvetica Neue","DejaVu Sans",sans-serif;
-  width:2400px;padding:40px 48px}}
-header{{display:flex;align-items:baseline;gap:24px;margin-bottom:28px}}
-header h1{{font-size:34px;font-weight:600}}
-header .v{{font-size:20px;color:{SECUNDARIA}}}
-header .leyenda{{margin-left:auto;display:flex;gap:18px;font-size:16px;color:{SECUNDARIA};align-items:center}}
+html,body{{width:{ANCHO}px;height:{ALTO}px;overflow:hidden;background:{FONDO}}}
+body{{color:{CREMA};font-family:-apple-system,"SF Pro Text","Helvetica Neue","DejaVu Sans",sans-serif}}
+#todo{{width:{ANCHO}px;padding:44px 48px;transform-origin:top left}}
+header{{display:flex;align-items:flex-end;gap:24px;margin-bottom:34px}}
+header h1{{font-size:36px;font-weight:600}}
+header .sub{{font-size:19px;color:{GRIS_TXT};margin-top:8px}}
+header .v{{color:{ACENTO};font-weight:500}}
+header .leyenda{{margin-left:auto;display:flex;gap:20px;font-size:16px;color:{GRIS_TXT};align-items:center}}
 .sw{{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px}}
-.grid{{display:grid;grid-template-columns:1fr 1fr;gap:36px 60px}}
-.capa h2,.atajos h2{{font-size:22px;font-weight:600;margin-bottom:14px;color:{CREMA}}}
-.capa h2 .n{{display:inline-block;width:30px;height:30px;border-radius:8px;background:{MALVA};
-  text-align:center;line-height:30px;font-size:17px;margin-right:10px}}
-.teclado{{position:relative;width:{15*74}px;height:{5*74+60}px}}
+.sw.held{{background:transparent;border:2.5px solid {ACENTO}}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:40px 0}}
+.grid>section:nth-child(odd){{padding-right:36px;border-right:2px solid #34333A}}
+.grid>section:nth-child(even){{padding-left:36px}}
+.capa h2,.atajos h2{{font-size:22px;font-weight:600;color:{ACENTO}}}
+.ayuda{{font-size:15px;color:{GRIS_TXT};margin:5px 0 16px}}
+.teclado{{position:relative;width:{15*74}px;height:{5*74+50}px}}
 .key{{position:absolute;width:68px;height:68px;border-radius:10px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}}
+  align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.07);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}}
 .key .t{{font-size:24px;line-height:1}}
 .key .t.largo{{font-size:15px}}
 .key .s{{position:absolute;top:5px;right:8px;font-size:13px;color:{SECUNDARIA}}}
 .key .d{{font-size:11.5px;color:{SECUNDARIA};margin-top:6px;text-align:center;line-height:1.05;padding:0 3px}}
-.key.vacia .t{{color:#6E6168;font-size:16px}}
-.key.held .t{{color:#1C1C20;font-size:15px}}
-.atajos .grupo{{margin-bottom:22px}}
-.atajos h3{{font-size:17px;color:{SECUNDARIA};font-weight:600;margin-bottom:10px}}
-.atajos .fila{{display:flex;align-items:center;gap:14px;font-size:18px;margin-bottom:9px}}
-.kbd{{min-width:150px;padding:6px 12px;border-radius:8px;background:{MALVA};text-align:center;font-size:17px}}
+.key.vacia{{border-color:rgba(255,255,255,.03);box-shadow:none}}
+.key.vacia .t{{color:#7A6C73;font-size:22px}}
+.key.held{{border:3px solid {ACENTO}}}
+.key.held .t{{font-size:15px;font-weight:600}}
+.atajos{{column-gap:44px}}
+.atajos .grupo{{break-inside:avoid;margin-bottom:26px}}
+.atajos .grupo h2{{margin-bottom:12px}}
+.atajos .grupo .ayuda{{margin-top:-6px}}
+.atajos .fila{{display:flex;align-items:center;gap:14px;font-size:18px;margin-bottom:8px}}
+.kbd{{flex:none;min-width:58px;padding:5px 10px;border-radius:7px;background:{MALVA};
+  border:1px solid rgba(255,255,255,.08);text-align:center;font-size:16px;font-weight:600}}
+.txt{{font-weight:500}}
 """
+
+AJUSTE = f"""<script>
+const t = document.getElementById('todo');
+const h = t.scrollHeight;
+if (h > {ALTO}) t.style.transform = 'scale(' + ({ALTO} / h) + ')';
+</script>"""
 
 
 def generar_html(capas, ley, atajos, version):
     base = capas[0]
     bloques = [html_capa(c, i, base, ley) for i, c in enumerate(capas)]
-    bloques.append(html_atajos(atajos))
+    if len(capas) % 2:      # queda un hueco al lado de la última capa: ahí van los atajos
+        bloques.append(html_atajos(atajos, 2))
+        abajo = ""
+    else:                   # si no, debajo, a todo el ancho
+        abajo = f'<div style="margin-top:40px">{html_atajos(atajos, 4)}</div>'
     leyenda_col = (f'<span><span class="sw" style="background:{GRANATE}"></span>letras</span>'
                    f'<span><span class="sw" style="background:{MALVA}"></span>función</span>'
-                   f'<span><span class="sw" style="background:#A39DA8"></span>tecla que mantienes</span>'
-                   f'<span>▽ igual que en Base</span>')
+                   f'<span><span class="sw held"></span>tecla que mantienes</span>'
+                   f'<span>· igual que en Base</span>')
+    v = f' · <span class="v">{html.escape(version)}</span>' if version else ""
     return (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<header><h1>Lily58 · macOS Español ISO</h1><span class="v">{html.escape(version)}</span>'
+            f'<div id="todo"><header><div><h1>Lily58 · macOS Español ISO</h1>'
+            f'<p class="sub">⌃⌥⌘M (tecla Mapa) abre y cierra esta chuleta · Esc o clic para cerrar{v}</p></div>'
             f'<span class="leyenda">{leyenda_col}</span></header>'
-            f'<div class="grid">{"".join(bloques)}</div></body></html>')
+            f'<div class="grid">{"".join(bloques)}</div>{abajo}</div>{AJUSTE}</body></html>')
 
 
 def buscar_chrome():
@@ -176,12 +228,12 @@ def buscar_chrome():
     sys.exit("No encuentro Google Chrome ni Chromium para convertir a PNG.")
 
 
-def a_png(html_txt, salida, alto):
+def a_png(html_txt, salida):
     with tempfile.TemporaryDirectory() as tmp:
         ruta = os.path.join(tmp, "chuleta.html")
         open(ruta, "w", encoding="utf-8").write(html_txt)
         cmd = [buscar_chrome(), "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-               f"--window-size=2400,{alto}", "--force-device-scale-factor=1",
+               f"--window-size={ANCHO},{ALTO}", "--force-device-scale-factor=2", "--virtual-time-budget=2000",
                f"--screenshot={os.path.abspath(salida)}", "file://" + ruta]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -202,9 +254,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
     if a.html:
         open(os.path.splitext(a.salida)[0] + ".html", "w", encoding="utf-8").write(doc)
-    filas = (len(capas) + 1 + 1) // 2
-    alto = 130 + filas * (5 * 74 + 60 + 80)
-    a_png(doc, a.salida, alto)
+    a_png(doc, a.salida)
     print(f"Chuleta generada: {a.salida}  ({len(capas)} capas)")
 
 

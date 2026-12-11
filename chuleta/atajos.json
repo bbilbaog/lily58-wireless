@@ -1,26 +1,45 @@
 {
-  "_ayuda": "Paneles de atajos que se dibujan junto a las capas. Añade grupos o filas.",
+  "_ayuda": "Paneles de atajos de la chuleta. Cada grupo: titulo, subtitulo (opcional) e items (teclas + texto).",
   "grupos": [
     {
       "titulo": "Teclado",
       "items": [
-        {
-          "teclas": "⌃⌥⌘M",
-          "texto": "Abrir esta chuleta (tecla Mapa)"
-        },
-        {
-          "teclas": "Esc + ⇧ izq.",
-          "texto": "Apagar el teclado (mantener)"
-        }
+        {"teclas": "⌃⌥⌘M", "texto": "Abrir / cerrar esta chuleta (tecla Mapa)"},
+        {"teclas": "Esc + ⇧", "texto": "Apagar el teclado (mantener, ⇧ izquierdo)"}
       ]
     },
     {
-      "titulo": "Raycast · Hyper (⇪)",
+      "titulo": "Raycast · Hyper ⇪",
+      "subtitulo": "Mantén ⇪ (interior dcha.) y pulsa la tecla",
       "items": [
-        {
-          "teclas": "⇪ + …",
-          "texto": "Pendiente: decidir qué atajos uso"
-        }
+        {"teclas": "V", "texto": "Historial del portapapeles"},
+        {"teclas": "P", "texto": "Pegar en secuencia (siguiente del historial)"},
+        {"teclas": "M", "texto": "Pantallas normales (monitor principal)"},
+        {"teclas": "W", "texto": "Duplicar pantallas (modo trabajo)"}
+      ]
+    },
+    {
+      "titulo": "macOS",
+      "items": [
+        {"teclas": "⇧⌘4", "texto": "Capturar una zona"},
+        {"teclas": "⇧⌘5", "texto": "Captura y grabación (menú)"},
+        {"teclas": "⌘`", "texto": "Otra ventana de la misma app"},
+        {"teclas": "⌘H", "texto": "Ocultar la app"},
+        {"teclas": "⌃⌘Q", "texto": "Bloquear la pantalla"},
+        {"teclas": "⌥⌘Esc", "texto": "Forzar salida de una app"}
+      ]
+    },
+    {
+      "titulo": "Vimium · navegador",
+      "items": [
+        {"teclas": "f  F", "texto": "Abrir enlace / en pestaña nueva"},
+        {"teclas": "gi", "texto": "Ir al campo de texto"},
+        {"teclas": "/", "texto": "Buscar en la página"},
+        {"teclas": "J  K", "texto": "Pestaña izquierda / derecha"},
+        {"teclas": "x  X", "texto": "Cerrar / recuperar pestaña"},
+        {"teclas": "H  L", "texto": "Atrás / adelante"},
+        {"teclas": "o", "texto": "Abrir URL o historial"},
+        {"teclas": "yy", "texto": "Copiar la URL de la página"}
       ]
     }
   ]
