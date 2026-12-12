@@ -94,21 +94,21 @@ def lado(i):
     return "izq." if celda(i)[0] < 7 else "dcha."
 
 
+def teclas_de_capa(idx, base):
+    """Posiciones de Base que abren la capa idx al mantenerlas."""
+    return [i for i, b in enumerate(base["teclas"])
+            if b.split()[0] in ("&mo", "&lt", "&spc") and b.split()[1] == str(idx)]
+
+
 def ayuda_capa(idx, base, ley):
     if idx == 0:
         return "Toque = tecla · abajo, en pequeño, lo que hace si la mantienes · ⇪ = Hyper de Raycast (⌃⌥⇧⌘)"
-    pos = [i for i, b in enumerate(base["teclas"]) if b.split()[:2] in (["&mo", str(idx)], ["&lt", str(idx)])]
-    if not pos:
-        return ""
-    nombre = leyenda(base["teclas"][pos[0]], ley).get("t", "")
-    return f"Mantén {nombre} ({lado(pos[0])})"
+    partes = [f'{leyenda(base["teclas"][i], ley).get("t", "")} ({lado(i)})' for i in teclas_de_capa(idx, base)]
+    return "Mantén " + " o ".join(partes) if partes else ""
 
 
 def html_capa(capa, idx, base, ley):
-    sostenidas = set()
-    if idx > 0:
-        sostenidas = {i for i, b in enumerate(base["teclas"])
-                      if b.split()[:2] in (["&mo", str(idx)], ["&lt", str(idx)])}
+    sostenidas = set(teclas_de_capa(idx, base)) if idx > 0 else set()
     piezas = []
     for i, b in enumerate(capa["teclas"]):
         if i > 57:

@@ -24,13 +24,21 @@
     "&kp LG(LEFT)": {"t": "⌘←", "d": "inicio línea"}, "&kp LG(RIGHT)": {"t": "⌘→", "d": "fin línea"},
     "&kp LG(UP)": {"t": "⌘↑", "d": "inicio doc"}, "&kp LG(DOWN)": {"t": "⌘↓", "d": "fin doc"},
     "&kp LG(BSPC)": {"t": "⌘⌫", "d": "borra a inicio"}, "&kp LC(K)": {"t": "⌃K", "d": "borra a fin"},
-    "&mo 1": {"t": "TEXT"}, "&mo 2": {"t": "Raise"},
+    "&mo 1": {"t": "TEXT"}, "&mo 2": {"t": "SYM"}, "&spc 2 SPACE": {"t": "Espacio", "d": "SYM"},
+    "&kp LG(SPACE)": {"t": "Raycast", "d": "⌘ Espacio"},
     "&bt BT_CLR": {"t": "BT", "d": "borrar"},
     "&bt BT_SEL 0": {"t": "BT 1"}, "&bt BT_SEL 1": {"t": "BT 2"}, "&bt BT_SEL 2": {"t": "BT 3"},
     "&bt BT_SEL 3": {"t": "BT 4"}, "&bt BT_SEL 4": {"t": "BT 5"},
     "&out OUT_USB": {"t": "USB"}, "&out OUT_BLE": {"t": "BLE"},
     "&scr_bri": {"t": "☀", "d": "brillo"},
     "&kp LG(Z)": {"t": "⌘Z", "d": "deshacer"}, "&kp LG(X)": {"t": "⌘X", "d": "cortar"},
-    "&kp LG(C)": {"t": "⌘C", "d": "copiar"}, "&kp LG(V)": {"t": "⌘V", "d": "pegar"}
+    "&kp LG(C)": {"t": "⌘C", "d": "copiar"}, "&kp LG(V)": {"t": "⌘V", "d": "pegar"},
+    "&kp RA(N2)": {"t": "@"}, "&kp RA(E)": {"t": "€"}, "&kp RA(N3)": {"t": "#"}, "&kp LS(RBKT)": {"t": "*"},
+    "&kp RA(LBKT)": {"t": "["}, "&kp RA(RBKT)": {"t": "]"}, "&kp LS(N7)": {"t": "/"}, "&kp RA(N1)": {"t": "|"},
+    "&kp LS(EQUAL)": {"t": "¿"}, "&kp LS(MINUS)": {"t": "?"}, "&kp EQUAL": {"t": "¡"}, "&kp LS(N1)": {"t": "!"},
+    "&kp RBKT": {"t": "+"}, "&kp LS(N8)": {"t": "("}, "&kp LS(N9)": {"t": ")"}, "&kp LS(N0)": {"t": "="},
+    "&kp NON_US_BACKSLASH": {"t": "º"}, "&kp LS(NON_US_BACKSLASH)": {"t": "ª"}, "&kp NON_US_HASH": {"t": "ç"}, "&kp RA(SQT)": {"t": "{"},
+    "&kp RA(NON_US_HASH)": {"t": "}"}, "&kp RA(NON_US_BACKSLASH)": {"t": "\\"}, "&kp LS(FSLH)": {"t": "_"}, "&grave_solo": {"t": "`"},
+    "&circ_solo": {"t": "^"}, "&tilde_solo": {"t": "~"}
   }
 }

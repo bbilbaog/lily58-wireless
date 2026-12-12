@@ -1,19 +1,18 @@
 // QWERTY (Spanish) layout for the lily58, generated from the stock keymap.
 // Layer 0 keys stay where they are (the computer's keyboard language decides what they type);
-// the other layers type the same characters as the stock keymap. Extra keys:
-//   layer 2, key 1: ¿
-//   layer 2, key 2: ¡
-//   layer 2, key 3: €
+// the other layers are our own (see below).
 //
 // Cambios personales (macOS):
 //   - Home row mods "timeless" (estilo urob): A S D = Ctrl Opt Cmd, K L Ñ = Cmd Opt Ctrl
-//   - Shift pegajoso en la tecla interior izquierda (debajo de la pantalla)
+//   - Shift pegajoso en las dos esquinas (izquierda y derecha)
+//   - Tecla interior izquierda (debajo de la pantalla): Raycast (Cmd+Espacio)
+//   - Espacio: toque = espacio, mantener = capa SYM
 //   - Pulgar izquierdo, 2ª tecla desde fuera: vacía (por decidir)
 //   - Pulgar izquierdo exterior: Ctrl+Opt+Cmd+M = abre la chuleta (comando "Chuleta" de Raycast)
 //   - Pulgares derechos: Bksp y Enter intercambiados
 //   - Tecla interior derecha: Bloq Mayús (Hyper key de Raycast)
 //   - TEXT (antes Lower): navegación de texto (moverse, seleccionar, borrar, copiar/pegar) + Bluetooth y brillo
-//   - Raise: flechas en H J K L (estilo Vim) y solo símbolos que no están en la base
+//   - SYM (antes Raise): símbolos. Se abre manteniendo Espacio (pulgar izq.) o el pulgar derecho
 /*
  * Copyright (c) 2020 The ZMK Contributors
  *
@@ -105,6 +104,42 @@
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
+
+        // Espacio: toque = espacio, mantener = capa. Solo se activa con teclas de la
+        // mano derecha; para los símbolos de la izquierda está el pulgar derecho.
+        // Para repetir espacios: toca y, sin esperar, mantén. Si lo mantienes y no
+        // pulsas nada más, al soltar sale un espacio (retro-tap).
+        spc: space_layer {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            quick-tap-ms = <HRM_QUICK_TAP>;
+            require-prior-idle-ms = <HRM_PRIOR_IDLE>;
+            bindings = <&mo>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R>;
+            retro-tap;
+        };
+    };
+
+    // ` ^ ~ son teclas muertas en Español ISO (esperan una vocal): se pulsan
+    // seguidas de Espacio para que el símbolo salga solo.
+    macros {
+        grave_solo: grave_solo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LBKT &kp SPACE>;
+        };
+        circ_solo: circ_solo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(LBKT) &kp SPACE>;
+        };
+        tilde_solo: tilde_solo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp RA(SEMI) &kp SPACE>;
+        };
     };
 
     keymap {
@@ -116,8 +151,8 @@
 &kp ESC   &kp N1          &kp N2         &kp N3         &kp N4   &kp N5                        &kp N6 &kp N7         &kp N8         &kp N9          &kp N0   &kp GRAVE
 &kp TAB   &kp Q           &kp W          &kp E          &kp R    &kp T                         &kp Y  &kp U          &kp I          &kp O           &kp P    &kp MINUS
 &kp LCTRL &hml LCTRL A    &hml LALT S    &hml LGUI D    &kp F    &kp G                         &kp H  &kp J          &hmr RGUI K    &hmr RALT L     &hmr RCTRL SEMI &kp SQT
-&kp LSHFT &kp Z           &kp X          &kp C          &kp V    &kp B    &sk LSHFT  &kp CAPS  &kp N  &kp M          &kp COMMA      &kp DOT         &kp FSLH &kp RSHFT
-                                         &kp LC(LA(LG(M))) &none  &mo 1   &kp SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
+&sk LSHFT &kp Z           &kp X          &kp C          &kp V    &kp B    &kp LG(SPACE)  &kp CAPS  &kp N  &kp M      &kp COMMA      &kp DOT         &kp FSLH &sk RSHFT
+                                         &kp LC(LA(LG(M))) &none  &mo 1   &spc 2 SPACE  &kp BSPC  &mo 2  &kp RET        &kp RGUI
             >;
         };
 
@@ -136,15 +171,18 @@
             >;
         };
 
-        raise_layer {
-            display-name = "Raise";
-            // Solo lo que no está en la base: ¡ (¿), ` (^ [), + (* ]), Ç (}). Flechas en H J K L.
+        sym_layer {
+            display-name = "SYM";
+            // Símbolos (lo que sale en macOS Español ISO):
+            //   ·  @  €  #  ·        *  [  ]  /  |  ·
+            //   ¿  ?  ¡  !  ·        +  (  )  =  ~  ·
+            //   º  ª  ç  `  ^        ·  {  }  barra-inversa  _  ·
             bindings = <
-&none     &none  &kp EQUAL &none  &none  &none                         &none        &none           &none   &none     &none  &none
-&kp LBKT  &none  &none     &none  &none  &none                         &none        &none           &none   &none     &none  &none
-&none     &none  &none     &none  &none  &none                         &kp LEFT     &kp DOWN        &kp UP  &kp RIGHT &none  &none
-&none     &none  &none     &none  &none  &none     &none     &none     &kp RBKT     &kp NON_US_HASH &none   &none     &none  &none
-                           &trans &trans &trans    &trans    &trans    &trans       &trans          &trans
+&none  &none                  &none                      &none             &none         &none                         &none          &none         &none                  &none                      &none         &none
+&none  &none                  &kp RA(N2)                 &kp RA(E)         &kp RA(N3)    &none                         &kp LS(RBKT)   &kp RA(LBKT)  &kp RA(RBKT)           &kp LS(N7)                 &kp RA(N1)    &none
+&none  &kp LS(EQUAL)          &kp LS(MINUS)              &kp EQUAL         &kp LS(N1)    &none                         &kp RBKT       &kp LS(N8)    &kp LS(N9)             &kp LS(N0)                 &tilde_solo   &none
+&none  &kp NON_US_BACKSLASH   &kp LS(NON_US_BACKSLASH)   &kp NON_US_HASH   &grave_solo   &circ_solo   &none   &none   &none          &kp RA(SQT)   &kp RA(NON_US_HASH)    &kp RA(NON_US_BACKSLASH)   &kp LS(FSLH)  &none
+                                     &trans       &trans       &trans       &trans    &trans    &trans        &trans        &trans
             >;
         };
 
