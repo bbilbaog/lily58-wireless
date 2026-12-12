@@ -9,10 +9,10 @@
 //   - Home row mods "timeless" (estilo urob): A S D = Ctrl Opt Cmd, K L Ñ = Cmd Opt Ctrl
 //   - Shift pegajoso en la tecla interior izquierda (debajo de la pantalla)
 //   - Pulgar izquierdo, 2ª tecla desde fuera: vacía (por decidir)
-//   - Pulgar izquierdo exterior: Ctrl+Opt+Cmd+M = abre la chuleta (atajo de macOS "Chuleta Lily58")
+//   - Pulgar izquierdo exterior: Ctrl+Opt+Cmd+M = abre la chuleta (comando "Chuleta" de Raycast)
 //   - Pulgares derechos: Bksp y Enter intercambiados
 //   - Tecla interior derecha: Bloq Mayús (Hyper key de Raycast)
-//   - Lower: bloque de texto (moverse, seleccionar, borrar) + Bluetooth y brillo
+//   - TEXT (antes Lower): navegación de texto (moverse, seleccionar, borrar, copiar/pegar) + Bluetooth y brillo
 //   - Raise: flechas en H J K L (estilo Vim) y solo símbolos que no están en la base
 /*
  * Copyright (c) 2020 The ZMK Contributors
@@ -121,16 +121,17 @@
             >;
         };
 
-        lower_layer {
-            display-name = "Lower";
-            // Bloque de texto (macOS). Derecha: arriba = por palabras (Opt),
-            // medio = por letras, abajo = por líneas/documento (Cmd); las dos
-            // columnas de la derecha borran. Izquierda: Ctrl Opt Cmd Shift para seleccionar.
+        text_layer {
+            display-name = "TEXT";
+            // Navegación de texto (macOS). Derecha: arriba = horizontal (línea / palabra),
+            // medio = flechas (Vim), abajo = vertical (documento / párrafo, alineado con J K);
+            // las dos columnas de la derecha borran. Izquierda: Ctrl Opt Cmd Shift para
+            // seleccionar y deshacer / cortar / copiar / pegar en Z X C V.
             bindings = <
 &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4                     &out OUT_USB  &out OUT_BLE  &scr_bri      &none          &none          &none
-&none      &none        &none        &none        &none        &none                            &kp LA(LEFT)  &kp LA(DOWN)  &kp LA(UP)    &kp LA(RIGHT)  &kp LA(BSPC)   &kp LA(DEL)
+&none      &none        &none        &none        &none        &none                            &kp LG(LEFT)  &kp LA(LEFT)  &kp LA(RIGHT) &kp LG(RIGHT)  &kp LA(BSPC)   &kp LA(DEL)
 &none      &kp LCTRL    &kp LALT     &kp LGUI     &kp LSHFT    &none                            &kp LEFT      &kp DOWN      &kp UP        &kp RIGHT      &kp BSPC       &kp DEL
-&none      &none        &none        &none        &none        &none        &none     &none     &kp LG(LEFT)  &kp LG(DOWN)  &kp LG(UP)    &kp LG(RIGHT)  &kp LG(BSPC)   &kp LC(K)
+&none      &kp LG(Z)    &kp LG(X)    &kp LG(C)    &kp LG(V)    &none        &none     &none     &kp LG(DOWN)  &kp LA(DOWN)  &kp LA(UP)    &kp LG(UP)     &kp LG(BSPC)   &kp LC(K)
                                      &trans       &trans       &trans       &trans    &trans    &trans        &trans        &trans
             >;
         };
